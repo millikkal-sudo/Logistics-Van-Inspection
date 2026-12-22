@@ -1378,7 +1378,7 @@ const Checklist = ({
                       answer.passed === true ? 'bg-pass text-content-invert' : 'bg-pass-soft text-pass'
                     }`}
                   >
-                    ✓ Pass
+                    {item.code === 'last_service' ? 'Within 15 days' : '✓ Pass'}
                   </button>
                   <button
                     type="button"
@@ -1387,7 +1387,7 @@ const Checklist = ({
                       answer.passed === false ? 'bg-fail text-content-invert' : 'bg-fail-soft text-fail'
                     }`}
                   >
-                    ✗ Fail
+                    {item.code === 'last_service' ? 'Over 15 days ago' : '✗ Fail'}
                   </button>
                 </div>
               )}

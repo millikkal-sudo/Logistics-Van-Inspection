@@ -184,7 +184,6 @@ export const AdminDashboard = ({
               'reports',
               'training',
               'awards',
-              'onboarding',
               'areas',
               'vans',
               'drivers',
@@ -2528,6 +2527,7 @@ const ActiveToggle = ({
   active,
   busy,
   onCall,
+  deletable = true,
 }: {
   entity: string;
   id: string;
@@ -2535,6 +2535,7 @@ const ActiveToggle = ({
   active: boolean;
   busy: boolean;
   onCall: CallFn;
+  deletable?: boolean;
 }) => {
   const [confirming, setConfirming] = useState(false);
 
@@ -2576,15 +2577,17 @@ const ActiveToggle = ({
       >
         {active ? 'Deactivate' : 'Reactivate'}
       </button>
-      <button
-        type="button"
-        disabled={busy}
-        aria-label={`Delete ${label}`}
-        onClick={() => setConfirming(true)}
-        className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-fail"
-      >
-        Delete
-      </button>
+      {deletable && (
+        <button
+          type="button"
+          disabled={busy}
+          aria-label={`Delete ${label}`}
+          onClick={() => setConfirming(true)}
+          className="rounded-lg border border-line px-3 py-1.5 text-xs font-bold text-fail"
+        >
+          Delete
+        </button>
+      )}
     </div>
   );
 };
@@ -3534,6 +3537,7 @@ const VanRow = ({
           active={van.active}
           busy={busy}
           onCall={onCall}
+          deletable={!van.active}
         />
       </div>
     </div>

@@ -8,7 +8,6 @@ import {
 } from '@/lib/fleetRepository';
 import { listCheckItems, listInspectionsSince } from '@/lib/inspectionRepository';
 import { currentProfile, ForbiddenError, UnauthorizedError } from '@/lib/session';
-import { describeOnboarding, listOnboarding } from '@/lib/onboarding';
 import { listDrivers } from '@/lib/fleetRepository';
 import { listOpenItems } from '@/lib/openItems';
 import { resolveShift } from '@/lib/shift';
@@ -26,7 +25,7 @@ const HomePage = async () => {
     // shift starting at 19:00 finishes after midnight.
     const shift = resolveShift();
 
-    const [areas, fleet, checkItems, causes, actions, openItems, onboarding, people, today] =
+    const [areas, fleet, checkItems, causes, actions, openItems, people, today] =
       await Promise.all([
       listAreas(),
       listFleet(),
@@ -34,7 +33,6 @@ const HomePage = async () => {
       listCauses(),
       listActions(),
       listOpenItems(),
-      listOnboarding(),
       listDrivers(),
 
       listInspectionsSince(shift.from, { until: shift.to }),
@@ -51,9 +49,8 @@ const HomePage = async () => {
         initialToday={today}
         openItems={openItems}
         people={people}
-        onboarding={onboarding
-          .filter((person) => person.state !== 'complete')
-          .map((person) => ({ name: person.fullName, status: describeOnboarding(person) }))}
+        // anvil: onboarding off until src/lib/onboarding.ts and /api/onboarding are uploaded
+        onboarding={[]}
         shiftLabel={shift.label}
 
         canManage={profile.role === 'manager' || profile.role === 'admin'}
